@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Сила тока в металлах — лаборатория открытия</title>
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --ink:#111827;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --accent:#2563eb;
+      --accent2:#10b981;
+      --danger:#ef4444;
+      --shadow:0 10px 24px rgba(17,24,39,.08);
+      --r:16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+    }
+    .wrap{
+      max-width:980px;
+      margin:0 auto;
+      padding:14px 12px 18px;
+    }
+    .header{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:10px;
+    }
+    .title{
+      font-weight:800;
+      letter-spacing:-.02em;
+      line-height:1.1;
+      font-size:18px;
+      margin:0;
+    }
+    .subtitle{
+      margin:2px 0 0;
+      color:var(--muted);
+      font-size:12.5px;
+    }
+    .badge{
+      font-size:12px;
+      color:var(--muted);
+      background:#eef2ff;
+      border:1px solid #e0e7ff;
+      padding:6px 10px;
+      border-radius:999px;
+      white-space:nowrap;
+    }
+
+    .grid{
+      display:flex;
+      flex-direction:column; /* phone-first */
+      gap:12px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--r);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .card-h{
+      padding:12px 12px 10px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .card-h .h{
+      font-weight:800;
+      font-size:14px;
+      margin:0;
+    }
+    .card-b{ padding:12px; }
+
+    .animTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .bigI{
+      font-weight:900;
+      letter-spacing:-.02em;
+      font-size:22px;
+    }
+    .smallRow{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      color:var(--muted);
+      font-size:12.5px;
+    }
+    .pill{
+      border:1px solid var(--line);
+      background:#fafafa;
+      padding:6px 10px;
+      border-radius:999px;
+    }
+
+    canvas{
+      display:block;
+      width:100%;
+      height:auto;
+      background:linear-gradient(180deg,#ffffff, #fbfbff);
+      border:1px solid var(--line);
+      border-radius:14px;
+      touch-action:none;
+    }
+
+    .controls{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .row{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:10px;
+      align-items:center;
+    }
+    .label{
+      font-size:13px;
+      font-weight:750;
+    }
+    .value{
+      font-variant-numeric: tabular-nums;
+      font-size:13px;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+
+    .selectRow{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    select{
+      width:100%;
+      font-size:15px;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--ink);
+      outline:none;
+    }
+
+    input[type="range"]{
+      width:100%;
+      height:34px;
+      accent-color: var(--accent);
+    }
+    .btnRow{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    button{
+      appearance:none;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:14px;
+      padding:12px 12px;
+      font-weight:800;
+      font-size:14px;
+      color:var(--ink);
+      box-shadow:0 6px 14px rgba(17,24,39,.06);
+    }
+    button:active{ transform:translateY(1px); }
+    .primary{
+      border-color:#c7d2fe;
+      background:#eef2ff;
+      color:#1e3a8a;
+    }
+    .danger{
+      border-color:#fecaca;
+      background:#fff1f2;
+      color:#9f1239;
+    }
+
+    .seg{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .seg button{
+      padding:10px 12px;
+      border-radius:999px;
+      font-size:13px;
+      box-shadow:none;
+    }
+    .seg .on{
+      border-color:#bfdbfe;
+      background:#eff6ff;
+      color:#1d4ed8;
+    }
+
+    .note{
+      color:var(--muted);
+      font-size:12.5px;
+      line-height:1.35;
+      margin:0;
+    }
+
+    @media (min-width: 860px){
+      .grid{
+        display:grid;
+        grid-template-columns: 1.15fr .85fr;
+        gap:12px;
+        align-items:start;
+      }
+      .span2{ grid-column:1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1 class="title">Лаборатория открытия: сила тока в металлах</h1>
+        <p class="subtitle">График строится по мере изменения параметров (появляется «след» точек).</p>
+      </div>
+      <div class="badge">q = const (электрон)</div>
+    </div>
+
+    <div class="grid">
+      <!-- Animation + I -->
+      <section class="card">
+        <div class="card-h">
+          <p class="h">Анимация проводника</p>
+          <div class="smallRow">
+            <span class="pill">I →, электроны ←</span>
+          </div>
+        </div>
+        <div class="card-b">
+          <div class="animTop" style="margin-bottom:10px;">
+            <div class="bigI" id="iReadout">I = 0.00 A</div>
+            <div class="smallRow" id="readouts">
+              <span class="pill" id="uMat">Материал: Медь</span>
+              <span class="pill" id="uN">n: 8.5 ×10²⁸ 1/м³</span>
+              <span class="pill" id="uS">S: 5.0 мм²</span>
+              <span class="pill" id="uV">v<sub>d</sub>: 2.0 мм/с</span>
+            </div>
+          </div>
+          <canvas id="anim" aria-label="Анимация электронов в проводнике"></canvas>
+        </div>
+      </section>
+
+      <!-- Controls -->
+      <section class="card">
+        <div class="card-h">
+          <p class="h">Параметры</p>
+        </div>
+        <div class="card-b">
+          <div class="controls">
+
+            <div class="selectRow">
+              <div class="row">
+                <div class="label">Материал проводника</div>
+                <div class="value" id="matHint">n по умолчанию</div>
+              </div>
+              <select id="materialSel" aria-label="Выбор материала проводника">
+                <option value="cu">Медь (Cu)</option>
+                <option value="al">Алюминий (Al)</option>
+                <option value="fe">Железо (Fe)</option>
+                <option value="ag">Серебро (Ag)</option>
+                <option value="w">Вольфрам (W)</option>
+                <option value="custom">Пользовательский</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="row">
+                <div class="label">Концентрация свободных электронов n</div>
+                <div class="value" id="nVal">8.5 ×10²⁸ 1/м³</div>
+              </div>
+              <input id="nSlider" type="range" min="1" max="20" step="0.1" value="8.5" />
+            </div>
+
+            <div>
+              <div class="row">
+                <div class="label">Площадь сечения S</div>
+                <div class="value" id="sVal">5.0 мм²</div>
+              </div>
+              <input id="sSlider" type="range" min="0.5" max="10" step="0.1" value="5" />
+            </div>
+
+            <div>
+              <div class="row">
+                <div class="label">Дрейфовая скорость v<sub>d</sub></div>
+                <div class="value" id="vVal">2.0 мм/с</div>
+              </div>
+              <input id="vSlider" type="range" min="0" max="5" step="0.1" value="2" />
+            </div>
+
+            <div class="btnRow">
+              <button class="primary" id="toggleBtn">Старт</button>
+              <button class="danger" id="resetBtn">Сброс</button>
+            </div>
+
+            <p class="note">Меняй один параметр при фиксированных остальных — след на графике покажет зависимость.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Graph -->
+      <section class="card span2">
+        <div class="card-h">
+          <p class="h">График I от выбранного параметра (строится «следом»)</p>
+          <div class="seg" aria-label="Выбор параметра по оси X">
+            <button class="on" data-xmode="n" id="xN">X = n</button>
+            <button data-xmode="s" id="xS">X = S</button>
+            <button data-xmode="v" id="xV">X = v<sub>d</sub></button>
+          </div>
+        </div>
+        <div class="card-b">
+          <canvas id="graph" aria-label="График зависимости тока от параметра"></canvas>
+          <p class="note" style="margin-top:10px;">Линия появляется по мере того, как ты меняешь значения. Точка — текущая настройка.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+<script>
+/* =========================
+   ФИЗИКА (внутри кода)
+   Формулы в интерфейсе НЕ показываем.
+   ========================= */
+
+// Константа заряда электрона (модуль), Кл
+const Q = 1.602176634e-19;
+
+// Приближённые значения концентрации свободных электронов (в единицах ×10^28 1/м^3)
+// (используются как "n по умолчанию" для материала)
+const MATERIALS = {
+  cu: { name: 'Медь',       n28: 8.5 },
+  al: { name: 'Алюминий',   n28: 18.1 },
+  fe: { name: 'Железо',     n28: 17.0 },
+  ag: { name: 'Серебро',    n28: 5.9 },
+  w:  { name: 'Вольфрам',   n28: 12.6 },
+  custom: { name: 'Пользовательский', n28: null }
+};
+
+// DOM
+const animCanvas = document.getElementById('anim');
+const graphCanvas = document.getElementById('graph');
+
+const materialSel = document.getElementById('materialSel');
+const matHint = document.getElementById('matHint');
+
+const nSlider = document.getElementById('nSlider');
+const sSlider = document.getElementById('sSlider');
+const vSlider = document.getElementById('vSlider');
+
+const nVal = document.getElementById('nVal');
+const sVal = document.getElementById('sVal');
+const vVal = document.getElementById('vVal');
+
+const uMat = document.getElementById('uMat');
+const uN = document.getElementById('uN');
+const uS = document.getElementById('uS');
+const uV = document.getElementById('uV');
+
+const iReadout = document.getElementById('iReadout');
+const toggleBtn = document.getElementById('toggleBtn');
+const resetBtn  = document.getElementById('resetBtn');
+
+const xN = document.getElementById('xN');
+const xS = document.getElementById('xS');
+const xV = document.getElementById('xV');
+
+// State
+let running = false;
+let lastT = performance.now();
+let xMode = 'n'; // 'n' | 's' | 'v'
+let dirtyGraph = true;
+
+// Parameters (UI units)
+let materialKey = 'cu';
+let nScale28 = MATERIALS.cu.n28; // n = nScale28 * 1e28 [1/m^3]
+let S_mm2    = 5.0;              // [mm^2]
+let vd_mms   = 2.0;              // [mm/s]
+
+// Derived (in SI)
+function get_n(){ return nScale28 * 1e28; }
+function get_S(){ return S_mm2 * 1e-6; }
+function get_vd(){ return vd_mms * 1e-3; }
+
+// Модель тока (используем внутри)
+function computeI(n, S, vd){ return n * Q * S * vd; }
+
+function formatCurrent(I){
+  const abs = Math.abs(I);
+  if (abs < 1e-3) return `I = ${(I*1e6).toFixed(2)} мкА`;
+  if (abs < 1)    return `I = ${(I*1e3).toFixed(2)} мА`;
+  if (abs < 1000) return `I = ${I.toFixed(2)} A`;
+  return `I = ${(I/1000).toFixed(2)} кА`;
+}
+
+/* =========================
+   ГРАФИК «ПО МЕРЕ ИЗМЕНЕНИЯ»
+   След точек для каждого режима X.
+   ========================= */
+const trace = { n:[], s:[], v:[] };
+let lastRecordMs = 0;
+
+function currentX(){
+  if (xMode === 'n') return nScale28;
+  if (xMode === 's') return S_mm2;
+  return vd_mms;
+}
+function currentY(){
+  return computeI(get_n(), get_S(), get_vd());
+}
+
+// Добавляем точки в след (строим по мере изменения)
+function recordPoint(force=false){
+  const now = performance.now();
+  if (!force && (now - lastRecordMs) < 45) return; // троттлинг
+  lastRecordMs = now;
+
+  const x = currentX();
+  const y = currentY();
+
+  const arr = trace[xMode];
+  arr.push({x, y});
+  if (arr.length > 700) arr.splice(0, arr.length - 700);
+  dirtyGraph = true;
+}
+
+function clearTrace(){
+  trace.n.length = 0;
+  trace.s.length = 0;
+  trace.v.length = 0;
+  dirtyGraph = true;
+}
+
+/* =========================
+   UI
+   ========================= */
+function syncMaterialUI(){
+  const m = MATERIALS[materialKey] || MATERIALS.cu;
+  uMat.textContent = `Материал: ${m.name}`;
+  matHint.textContent = (materialKey === 'custom') ? 'n вручную' : 'n по умолчанию';
+}
+
+function syncUI(record=true){
+  nVal.textContent = `${nScale28.toFixed(1)} ×10²⁸ 1/м³`;
+  sVal.textContent = `${S_mm2.toFixed(1)} мм²`;
+  vVal.textContent = `${vd_mms.toFixed(1)} мм/с`;
+
+  uN.textContent = `n: ${nScale28.toFixed(1)} ×10²⁸ 1/м³`;
+  uS.textContent = `S: ${S_mm2.toFixed(1)} мм²`;
+  uV.innerHTML = `v<sub>d</sub>: ${vd_mms.toFixed(1)} мм/с`;
+
+  iReadout.textContent = formatCurrent(currentY());
+
+  rebuildIfNeeded();
+  if (record) recordPoint(false);
+}
+
+function bindSlider(slider, setter){
+  slider.addEventListener('input', () => {
+    setter(parseFloat(slider.value));
+    // если ученик вручную двигает n — считаем материал "Пользовательский"
+    if (slider === nSlider && materialKey !== 'custom'){
+      materialKey = 'custom';
+      materialSel.value = 'custom';
+      syncMaterialUI();
+    }
+    syncUI(true);
+  });
+}
+bindSlider(nSlider, v => nScale28 = v);
+bindSlider(sSlider, v => S_mm2 = v);
+bindSlider(vSlider, v => vd_mms = v);
+
+materialSel.addEventListener('change', () => {
+  materialKey = materialSel.value;
+  const m = MATERIALS[materialKey] || MATERIALS.cu;
+
+  if (m.n28 != null){
+    nScale28 = m.n28;
+    nSlider.value = nScale28;
+  }
+  syncMaterialUI();
+  syncUI(true);
+});
+
+toggleBtn.addEventListener('click', () => {
+  running = !running;
+  toggleBtn.textContent = running ? 'Пауза' : 'Старт';
+  lastT = performance.now();
+});
+
+resetBtn.addEventListener('click', () => {
+  running = false;
+  toggleBtn.textContent = 'Старт';
+
+  materialKey = 'cu';
+  materialSel.value = 'cu';
+  nScale28 = MATERIALS.cu.n28;
+  S_mm2 = 5.0;
+  vd_mms = 2.0;
+
+  nSlider.value = nScale28;
+  sSlider.value = S_mm2;
+  vSlider.value = vd_mms;
+
+  electrons.length = 0;
+  clearTrace();
+  lastT = performance.now();
+  syncMaterialUI();
+  syncUI(true);
+});
+
+// X-axis mode buttons
+function setXMode(mode){
+  xMode = mode;
+  [xN, xS, xV].forEach(b => b.classList.remove('on'));
+  (mode==='n'?xN:mode==='s'?xS:xV).classList.add('on');
+
+  // начинаем новый "след" для выбранной оси
+  trace[mode].length = 0;
+  recordPoint(true);
+  dirtyGraph = true;
+}
+[xN, xS, xV].forEach(btn=>{
+  btn.addEventListener('click', () => setXMode(btn.dataset.xmode));
+});
+
+/* =========================
+   Canvas sizing (Retina-safe)
+   ========================= */
+function fitCanvas(canvas, cssHeight){
+  const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+  const rect = canvas.getBoundingClientRect();
+  const cssW = Math.max(280, rect.width);
+  const cssH = cssHeight;
+
+  canvas.style.height = cssH + 'px';
+
+  const w = Math.floor(cssW * dpr);
+  const h = Math.floor(cssH * dpr);
+  if (canvas.width !== w || canvas.height !== h){
+    canvas.width = w;
+    canvas.height = h;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  return ctx;
+}
+
+let actx = null, gctx = null;
+
+function onResize(){
+  actx = fitCanvas(animCanvas, 260);
+  gctx = fitCanvas(graphCanvas, 280);
+  dirtyGraph = true;
+}
+window.addEventListener('resize', onResize);
+window.addEventListener('orientationchange', onResize);
+
+// Prevent page scroll while touching canvas (iOS)
+['touchstart','touchmove'].forEach(ev=>{
+  animCanvas.addEventListener(ev, e => e.preventDefault(), {passive:false});
+  graphCanvas.addEventListener(ev, e => e.preventDefault(), {passive:false});
+});
+
+/* =========================
+   АНИМАЦИЯ: электроны в проводнике
+   ========================= */
+const electrons = [];
+
+function mapClamp(x, a, b, c, d){
+  const t = (x - a) / (b - a);
+  const tt = Math.max(0, Math.min(1, t));
+  return c + (d - c) * tt;
+}
+
+// Геометрия проводника зависит от S (толщина)
+function conductorGeom(){
+  const w = animCanvas.getBoundingClientRect().width;
+  const h = 260;
+
+  const pad = 16;
+  const left = pad + 80;
+  const right = w - pad - 50;
+  const cy = h * 0.56;
+
+  const thick = mapClamp(S_mm2, 0.5, 10, 40, 130);
+  const top = cy - thick/2;
+  const bottom = cy + thick/2;
+
+  return { w, h, left, right, top, bottom, cy, thick };
+}
+
+// Количество точек зависит от n
+function desiredElectronCount(){
+  const c = Math.round(mapClamp(nScale28, 1, 20, 70, 260));
+  return Math.max(40, Math.min(260, c));
+}
+
+function spawnElectron(g){
+  const x = g.left + Math.random() * (g.right - g.left);
+  const y = g.top + Math.random() * (g.bottom - g.top);
+  return {
+    x, y,
+    vx: (Math.random()-0.5)*20,
+    vy: (Math.random()-0.5)*20,
+    r: 1.3 + Math.random()*0.9,
+    phase: Math.random()*Math.PI*2
+  };
+}
+
+function rebuildIfNeeded(){
+  const target = desiredElectronCount();
+  const g = conductorGeom();
+  while (electrons.length < target) electrons.push(spawnElectron(g));
+  while (electrons.length > target) electrons.pop();
+}
+
+/* =========================
+   ГРАФИК (след) + оси
+   ========================= */
+function niceTicks(min, max, count){
+  const span = max - min;
+  if (span <= 0) return {step:1, start:min, end:max};
+  const raw = span / count;
+  const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+  const frac = raw / pow;
+  let nice = 1;
+  if (frac < 1.5) nice = 1;
+  else if (frac < 3) nice = 2;
+  else if (frac < 7) nice = 5;
+  else nice = 10;
+  const step = nice * pow;
+  const start = Math.floor(min/step) * step;
+  const end = Math.ceil(max/step) * step;
+  return {step, start, end};
+}
+
+function axisRange(){
+  let xmin, xmax, xLabel;
+  if (xMode === 'n'){
+    xmin = 1; xmax = 20; xLabel = 'n (×10²⁸ 1/м³)';
+  } else if (xMode === 's'){
+    xmin = 0.5; xmax = 10; xLabel = 'S (мм²)';
+  } else {
+    xmin = 0; xmax = 5; xLabel = 'v_d (мм/с)';
+  }
+  return {xmin, xmax, xLabel};
+}
+
+// Шкала Y (только масштаб), без рисования "готовой" кривой
+function yScaleForCurrentMode(xmin, xmax){
+  let n = get_n(), S = get_S(), vd = get_vd();
+  function Iat(x){
+    let nn=n, SS=S, vv=vd;
+    if (xMode==='n') nn = x * 1e28;
+    if (xMode==='s') SS = x * 1e-6;
+    if (xMode==='v') vv = x * 1e-3;
+    return computeI(nn, SS, vv);
+  }
+  const i1 = Iat(xmin);
+  const i2 = Iat(xmax);
+  const ymax = Math.max(i1, i2, currentY());
+  return Math.max(1e-9, ymax) * 1.18;
+}
+
+function drawGraph(){
+  const ctx = gctx;
+  if (!ctx) return;
+
+  const W = graphCanvas.getBoundingClientRect().width;
+  const H = 280;
+
+  ctx.clearRect(0,0,W,H);
+
+  const m = {l:48, r:12, t:14, b:42};
+  const x0 = m.l, y0 = m.t, pw = W - m.l - m.r, ph = H - m.t - m.b;
+
+  const {xmin, xmax, xLabel} = axisRange();
+  const yMin = 0;
+  const yMax = yScaleForCurrentMode(xmin, xmax);
+
+  const X = (x)=> x0 + (x - xmin) / (xmax - xmin) * pw;
+  const Y = (y)=> y0 + ph - (y - yMin) / (yMax - yMin) * ph;
+
+  // plot area
+  ctx.save();
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#e5e7eb';
+  ctx.lineWidth = 1;
+  ctx.fillRect(x0,y0,pw,ph);
+  ctx.strokeRect(x0,y0,pw,ph);
+
+  // y ticks
+  const yTicks = niceTicks(yMin, yMax, 4);
+  ctx.font = '12px system-ui, -apple-system, Segoe UI, Roboto, Arial';
+  ctx.fillStyle = '#6b7280';
+  ctx.strokeStyle = '#eef2f7';
+  for (let y = yTicks.start; y <= yTicks.end + 1e-9; y += yTicks.step){
+    const yy = Y(y);
+    ctx.beginPath();
+    ctx.moveTo(x0, yy);
+    ctx.lineTo(x0+pw, yy);
+    ctx.stroke();
+    ctx.fillText((y>=100? y.toFixed(0): y.toFixed(2)) + ' A', 6, yy+4);
+  }
+
+  // x ticks
+  const xTicks = niceTicks(xmin, xmax, 4);
+  ctx.strokeStyle = '#eef2f7';
+  for (let x = xTicks.start; x <= xTicks.end + 1e-9; x += xTicks.step){
+    const xx = X(x);
+    ctx.beginPath();
+    ctx.moveTo(xx, y0);
+    ctx.lineTo(xx, y0+ph);
+    ctx.stroke();
+    ctx.fillText(x.toFixed(1), xx-10, y0+ph+18);
+  }
+
+  // axis labels
+  ctx.fillStyle = '#111827';
+  ctx.font = '800 13px system-ui, -apple-system, Segoe UI, Roboto, Arial';
+  ctx.fillText(xLabel, x0, y0+ph+36);
+
+  ctx.save();
+  ctx.translate(14, y0+ph/2);
+  ctx.rotate(-Math.PI/2);
+  ctx.fillText('I (A)', 0, 0);
+  ctx.restore();
+
+  // "след" по мере изменения: сортируем по X
+  const arr = trace[xMode];
+  if (arr.length > 0){
+    const sorted = arr.slice().sort((a,b)=>a.x-b.x);
+
+    ctx.strokeStyle = '#2563eb';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let i=0;i<sorted.length;i++){
+      const xx = X(sorted[i].x);
+      const yy = Y(sorted[i].y);
+      if (i===0) ctx.moveTo(xx,yy);
+      else ctx.lineTo(xx,yy);
+    }
+    ctx.stroke();
+
+    // лёгкие точки, чтобы видно было "строится"
+    ctx.fillStyle = 'rgba(37,99,235,.25)';
+    for (let i=0;i<sorted.length;i+=Math.max(1, Math.floor(sorted.length/120))){
+      const xx = X(sorted[i].x);
+      const yy = Y(sorted[i].y);
+      ctx.beginPath();
+      ctx.arc(xx, yy, 2.2, 0, Math.PI*2);
+      ctx.fill();
+    }
+  }
+
+  // current point marker
+  const curX = currentX();
+  const curI = currentY();
+
+  ctx.fillStyle = '#10b981';
+  ctx.strokeStyle = '#065f46';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(X(curX), Y(curI), 5.5, 0, Math.PI*2);
+  ctx.fill();
+  ctx.stroke();
+
+  if (trace[xMode].length < 2){
+    ctx.fillStyle = '#9ca3af';
+    ctx.font = '12px system-ui, -apple-system, Segoe UI, Roboto, Arial';
+    ctx.fillText('Подвигай ползунок — появится след', x0+10, y0+22);
+  }
+
+  ctx.restore();
+}
+
+/* =========================
+   Рисование сцены (проводник + электроны)
+   ========================= */
+function drawArrow(ctx, x1,y1,x2,y2, color){
+  const dx = x2-x1, dy = y2-y1;
+  const a = Math.atan2(dy,dx);
+  const head = 9;
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x1,y1);
+  ctx.lineTo(x2,y2);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(x2,y2);
+  ctx.lineTo(x2 - head*Math.cos(a-0.5), y2 - head*Math.sin(a-0.5));
+  ctx.lineTo(x2 - head*Math.cos(a+0.5), y2 - head*Math.sin(a+0.5));
+  ctx.closePath();
+  ctx.fill();
+}
+
+function drawSwitch(ctx, x,y, closed){
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#111827';
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x+22, y);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(x+40, y);
+  ctx.lineTo(x+62, y);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(x+22, y);
+  if (closed) ctx.lineTo(x+40, y);
+  else ctx.lineTo(x+40, y-12);
+  ctx.stroke();
+
+  ctx.fillStyle = '#111827';
+  ctx.beginPath(); ctx.arc(x+22, y, 4.5, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x+40, y, 4.5, 0, Math.PI*2); ctx.fill();
+}
+
+function drawBattery(ctx, x,y){
+  ctx.strokeStyle = '#111827';
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x, y-18); ctx.lineTo(x, y+18);
+  ctx.moveTo(x+12, y-10); ctx.lineTo(x+12, y+10);
+  ctx.stroke();
+
+  ctx.fillStyle = '#6b7280';
+  ctx.font = '12px system-ui, -apple-system, Segoe UI, Roboto, Arial';
+  ctx.fillText('+', x-4, y-22);
+  ctx.fillText('-', x-4, y+34);
+}
+
+function drawResistor(ctx, x,y){
+  ctx.fillStyle = '#f3f4f6';
+  ctx.strokeStyle = '#111827';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(x, y-18, 44, 36, 8);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#6b7280';
+  ctx.font = '12px system-ui, -apple-system, Segoe UI, Roboto, Arial';
+  ctx.fillText('R', x+18, y+4);
+}
+
+// roundRect fallback
+if (!CanvasRenderingContext2D.prototype.roundRect){
+  CanvasRenderingContext2D.prototype.roundRect = function(x,y,w,h,r){
+    const rr = Math.min(r, w/2, h/2);
+    this.beginPath();
+    this.moveTo(x+rr, y);
+    this.arcTo(x+w, y, x+w, y+h, rr);
+    this.arcTo(x+w, y+h, x, y+h, rr);
+    this.arcTo(x, y+h, x, y, rr);
+    this.arcTo(x, y, x+w, y, rr);
+    this.closePath();
+    return this;
+  }
+}
+
+function drawScene(dt){
+  const ctx = actx;
+  if (!ctx) return;
+
+  const g = conductorGeom();
+
+  ctx.clearRect(0,0,g.w,g.h);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0,0,g.w,g.h);
+
+  // wire
+  ctx.strokeStyle = '#111827';
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  const wireY = g.cy;
+  ctx.beginPath();
+  ctx.moveTo(22, wireY);
+  ctx.lineTo(g.right, wireY);
+  ctx.stroke();
+
+  drawBattery(ctx, 26, wireY);
+  drawSwitch(ctx, 72, wireY-32, running);
+  drawResistor(ctx, g.right+6, wireY);
+
+  // conductor box
+  ctx.fillStyle = '#f8fafc';
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(g.left, g.top, (g.right - g.left), (g.bottom - g.top), 14);
+  ctx.fill();
+  ctx.stroke();
+
+  // arrows
+  drawArrow(ctx, g.left, g.top-18, g.left+110, g.top-18, '#2563eb');
+  ctx.fillStyle = '#2563eb';
+  ctx.font = '800 13px system-ui, -apple-system, Segoe UI, Roboto, Arial';
+  ctx.fillText('I', g.left+118, g.top-14);
+
+  drawArrow(ctx, g.left+150, g.bottom+18, g.left+40, g.bottom+18, '#ef4444');
+  ctx.fillStyle = '#ef4444';
+  ctx.font = '800 13px system-ui, -apple-system, Segoe UI, Roboto, Arial';
+  ctx.fillText('e⁻', g.left+156, g.bottom+22);
+
+  // motion
+  const driftPxPerSec = vd_mms * 60; // визуальный масштаб дрейфа
+  const thermal = 22;
+
+  if (running){
+    for (let i=0;i<electrons.length;i++){
+      const e = electrons[i];
+      e.vx = 0.92*e.vx + 0.08*(Math.random()-0.5)*thermal;
+      e.vy = 0.92*e.vy + 0.08*(Math.random()-0.5)*thermal;
+
+      e.x += (-driftPxPerSec + e.vx) * dt;
+      e.y += (e.vy) * dt;
+
+      if (e.x < g.left) e.x = g.right;
+      if (e.x > g.right) e.x = g.left;
+
+      if (e.y < g.top){ e.y = g.top; e.vy *= -0.8; }
+      if (e.y > g.bottom){ e.y = g.bottom; e.vy *= -0.8; }
+
+      e.phase += dt * 2.4;
+      e.y += Math.sin(e.phase) * 0.15;
+    }
+  }
+
+  // draw electrons + subtle tint by current
+  const I = currentY();
+  const heat = Math.max(0, Math.min(1, I / 150));
+  ctx.save();
+  ctx.globalAlpha = 0.9;
+
+  ctx.fillStyle = `rgba(37,99,235,${0.06 + heat*0.10})`;
+  ctx.beginPath();
+  ctx.roundRect(g.left, g.top, (g.right-g.left), (g.bottom-g.top), 14);
+  ctx.fill();
+
+  ctx.fillStyle = '#111827';
+  for (let i=0;i<electrons.length;i++){
+    const e = electrons[i];
+    ctx.beginPath();
+    ctx.arc(e.x, e.y, e.r, 0, Math.PI*2);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  ctx.fillStyle = '#6b7280';
+  ctx.font = '12px system-ui, -apple-system, Segoe UI, Roboto, Arial';
+  ctx.fillText('Проводник', g.left, g.top-6);
+}
+
+/* =========================
+   Main loop
+   ========================= */
+function tick(now){
+  const rawDt = (now - lastT) / 1000;
+  const dt = Math.max(0, Math.min(0.033, rawDt));
+  lastT = now;
+
+  drawScene(dt);
+  if (dirtyGraph){
+    drawGraph();
+    dirtyGraph = false;
+  }
+  requestAnimationFrame(tick);
+}
+
+/* =========================
+   Init
+   ========================= */
+function init(){
+  onResize();
+  syncMaterialUI();
+  syncUI(true);
+  recordPoint(true);
+  requestAnimationFrame(tick);
+}
+init();
+</script>
+</body>
+</html>
